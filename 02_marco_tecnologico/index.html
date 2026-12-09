@@ -1,0 +1,1806 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Planteamiento y documentación técnica del Proyecto Intermodular de ASIR — Plataforma de gestión de incidencias, inventario y préstamo de equipos para el IES Ribera del Tajo (Talavera de la Reina)">
+      
+      
+        <meta name="author" content="Alejandro Flox Díaz">
+      
+      
+        <link rel="canonical" href="https://alejandroflox.github.io/Proyecto-Intermodular-ASIR/02_marco_tecnologico/">
+      
+      
+        <link rel="prev" href="../01_introduccion/">
+      
+      
+        <link rel="next" href="../entorno-tecnologico/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>2. Marco Tecnológico - RiberaTIC - Proyecto Intermodular ASIR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2-marco-tecnologico" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="RiberaTIC - Proyecto Intermodular ASIR" class="md-header__button md-logo" aria-label="RiberaTIC - Proyecto Intermodular ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RiberaTIC - Proyecto Intermodular ASIR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2. Marco Tecnológico
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AlejandroFlox/Proyecto-Intermodular-ASIR" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AlejandroFlox/Proyecto-Intermodular-ASIR
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="RiberaTIC - Proyecto Intermodular ASIR" class="md-nav__button md-logo" aria-label="RiberaTIC - Proyecto Intermodular ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RiberaTIC - Proyecto Intermodular ASIR
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AlejandroFlox/Proyecto-Intermodular-ASIR" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AlejandroFlox/Proyecto-Intermodular-ASIR
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Marco Tecnológico
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Marco Tecnológico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-alcance-funcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Alcance funcional
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1. Alcance funcional">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#incluido-en-el-proyecto-fase-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incluido en el proyecto (Fase actual)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#excluido-del-proyecto-fuera-de-alcance-en-esta-fase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Excluido del proyecto (Fuera de alcance en esta fase)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-alcance-tecnico-y-plataforma-de-virtualizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Alcance técnico y plataforma de virtualización
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2. Alcance técnico y plataforma de virtualización">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tecnologias-seleccionadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tecnologías seleccionadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eleccion-y-justificacion-de-la-plataforma-de-virtualizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elección y justificación de la plataforma de virtualización
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esquema-de-la-arquitectura-prevista" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esquema de la arquitectura prevista
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-alcance-temporal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Alcance temporal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-alcance-de-recursos-y-presupuesto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Alcance de recursos y presupuesto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-requisitos-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Requisitos del sistema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5. Requisitos del sistema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-funcionales-rf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos Funcionales (RF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-no-funcionales-rnf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos No Funcionales (RNF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-de-negocio-centro-rn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos de Negocio / Centro (RN)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-especificacion-de-requisitos-por-modulos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6. Especificación de requisitos por módulos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.6. Especificación de requisitos por módulos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#asgbd-administracion-de-sistemas-gestores-de-bases-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ASGBD (Administración de Sistemas Gestores de Bases de Datos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aso-administracion-de-sistemas-operativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ASO (Administración de Sistemas Operativos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iaw-implantacion-de-aplicaciones-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IAW (Implantación de Aplicaciones Web)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicios-de-red-e-internet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Servicios de Red e Internet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seguridad-y-alta-disponibilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguridad y Alta Disponibilidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-matriz-de-trazabilidad-de-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7. Matriz de trazabilidad de requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entorno-tecnologico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entorno tecnológico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_desarrollo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Desarrollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_resultados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Resultados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_conclusiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Conclusiones y mejoras futuras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_bibliografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Bibliografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_anexos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Anexos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#21-alcance-funcional" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1. Alcance funcional
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.1. Alcance funcional">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#incluido-en-el-proyecto-fase-actual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Incluido en el proyecto (Fase actual)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#excluido-del-proyecto-fuera-de-alcance-en-esta-fase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Excluido del proyecto (Fuera de alcance en esta fase)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22-alcance-tecnico-y-plataforma-de-virtualizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2. Alcance técnico y plataforma de virtualización
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2. Alcance técnico y plataforma de virtualización">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tecnologias-seleccionadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tecnologías seleccionadas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eleccion-y-justificacion-de-la-plataforma-de-virtualizacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elección y justificación de la plataforma de virtualización
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esquema-de-la-arquitectura-prevista" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Esquema de la arquitectura prevista
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-alcance-temporal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3. Alcance temporal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24-alcance-de-recursos-y-presupuesto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4. Alcance de recursos y presupuesto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#25-requisitos-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5. Requisitos del sistema
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.5. Requisitos del sistema">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-funcionales-rf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos Funcionales (RF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-no-funcionales-rnf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos No Funcionales (RNF)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-de-negocio-centro-rn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos de Negocio / Centro (RN)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#26-especificacion-de-requisitos-por-modulos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6. Especificación de requisitos por módulos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.6. Especificación de requisitos por módulos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#asgbd-administracion-de-sistemas-gestores-de-bases-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ASGBD (Administración de Sistemas Gestores de Bases de Datos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aso-administracion-de-sistemas-operativos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ASO (Administración de Sistemas Operativos)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#iaw-implantacion-de-aplicaciones-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IAW (Implantación de Aplicaciones Web)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#servicios-de-red-e-internet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Servicios de Red e Internet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seguridad-y-alta-disponibilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Seguridad y Alta Disponibilidad
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#27-matriz-de-trazabilidad-de-requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7. Matriz de trazabilidad de requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="2-marco-tecnologico">2. Marco Tecnológico<a class="headerlink" href="#2-marco-tecnologico" title="Permanent link">&para;</a></h1>
+<h2 id="21-alcance-funcional">2.1. Alcance funcional<a class="headerlink" href="#21-alcance-funcional" title="Permanent link">&para;</a></h2>
+<h3 id="incluido-en-el-proyecto-fase-actual">Incluido en el proyecto (Fase actual)<a class="headerlink" href="#incluido-en-el-proyecto-fase-actual" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Infraestructura TI desde cero:</strong> Despliegue completo en contenedores <strong>Docker</strong> sobre <strong>GNU/Linux</strong>, con redes personalizadas aisladas, volúmenes persistentes, servicios de red y cortafuegos.</li>
+<li><strong>Gestión de incidencias (tickets):</strong></li>
+<li>Alta de incidencias por parte del profesorado indicando aula, equipo afectado, categoría (hardware, software, red, audiovisual), prioridad y descripción.</li>
+<li>Consulta y filtrado de incidencias por estado (<em>Abierta</em>, <em>En proceso</em>, <em>Resuelta</em>), aula, prioridad o fecha.</li>
+<li>Panel técnico para asignar incidencias, añadir notas de resolución y cerrar tickets con registro de fecha/hora.</li>
+<li><strong>Gestión de inventario de equipos y aulas:</strong></li>
+<li>CRUD completo de aulas y equipos informáticos (código de inventario, tipo, marca/modelo, ubicación y estado: <em>Operativo</em>, <em>En reparación</em>, <em>De baja</em>).</li>
+<li>Consulta del historial de incidencias asociadas a cada equipo.</li>
+<li><strong>Gestión de préstamos de material:</strong></li>
+<li>Registro de préstamos temporales (portátiles, proyectores, adaptadores, material de red) indicando prestatario, fecha de salida, fecha prevista de devolución y confirmación de entrega.</li>
+<li><strong>Control de acceso y seguridad:</strong></li>
+<li>Autenticación de usuarios con contraseñas cifradas (hash seguro) y tres roles diferenciados: <strong>Profesorado</strong>, <strong>Técnico TIC</strong> y <strong>Administrador</strong>.</li>
+<li>Acceso web únicamente por <strong>HTTPS/SSL</strong>, interfaz <em>responsive</em> (móvil y escritorio), copias de seguridad automáticas diarias y cumplimiento básico de RGPD/LOPDGDD.</li>
+</ul>
+<h3 id="excluido-del-proyecto-fuera-de-alcance-en-esta-fase">Excluido del proyecto (Fuera de alcance en esta fase)<a class="headerlink" href="#excluido-del-proyecto-fuera-de-alcance-en-esta-fase" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Integración directa con plataformas autonómicas externas (<strong>EducamosCLM / Delphos</strong>).</li>
+<li>Módulo de compras, facturación o gestión presupuestaria con proveedores externos.</li>
+<li>Monitorización en tiempo real mediante agentes SNMP instalados en cada PC de aula.</li>
+<li>Envío masivo de notificaciones por SMS o WhatsApp.</li>
+<li>Arquitecturas de alta disponibilidad multi-nodo o clústeres complejos de servidores.</li>
+</ul>
+<h2 id="22-alcance-tecnico-y-plataforma-de-virtualizacion">2.2. Alcance técnico y plataforma de virtualización<a class="headerlink" href="#22-alcance-tecnico-y-plataforma-de-virtualizacion" title="Permanent link">&para;</a></h2>
+<h3 id="tecnologias-seleccionadas">Tecnologías seleccionadas<a class="headerlink" href="#tecnologias-seleccionadas" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Capa</th>
+<th style="text-align: left;">Tecnología</th>
+<th style="text-align: left;">Función en RiberaTIC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Virtualización</strong></td>
+<td style="text-align: left;"><strong>Docker + Docker Compose</strong></td>
+<td style="text-align: left;">Aislamiento de servicios en contenedores, redes privadas y despliegue reproducible.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sistema Operativo</strong></td>
+<td style="text-align: left;"><strong>GNU/Linux (Ubuntu Server / Debian)</strong></td>
+<td style="text-align: left;">Host de ejecución de contenedores e imágenes base oficiales de los servicios.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Servidor Web</strong></td>
+<td style="text-align: left;"><strong>Apache HTTP Server 2.4</strong></td>
+<td style="text-align: left;">Servicio web HTTP/HTTPS, VirtualHosts, redirección a TLS y módulo PHP.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Aplicación Web</strong></td>
+<td style="text-align: left;"><strong>PHP 8.x + HTML5 + CSS3</strong></td>
+<td style="text-align: left;">Lógica de negocio (incidencias, inventario, préstamos, roles) y acceso seguro a BD mediante PDO.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Base de Datos</strong></td>
+<td style="text-align: left;"><strong>MySQL 8.0 / MariaDB</strong></td>
+<td style="text-align: left;">Persistencia relacional de aulas, equipos, incidencias, préstamos y usuarios.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Servicios de Red</strong></td>
+<td style="text-align: left;"><strong>OpenSSH, DNS local (BIND9/dnsmasq), Apache</strong></td>
+<td style="text-align: left;">Acceso remoto seguro con claves públicas, resolución de nombres interna (<code>riberatic.local</code>) y servicio web.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Seguridad y Backups</strong></td>
+<td style="text-align: left;"><strong>UFW / iptables, OpenSSL / TLS, Bash + cron</strong></td>
+<td style="text-align: left;">Cortafuegos en el host, cifrado HTTPS, aislamiento de red Docker y backups automáticos con <code>mysqldump</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Documentación</strong></td>
+<td style="text-align: left;"><strong>Git, GitHub, MkDocs Material, GitHub Actions</strong></td>
+<td style="text-align: left;">Control de versiones y publicación automática de la memoria técnica en GitHub Pages.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="eleccion-y-justificacion-de-la-plataforma-de-virtualizacion">Elección y justificación de la plataforma de virtualización<a class="headerlink" href="#eleccion-y-justificacion-de-la-plataforma-de-virtualizacion" title="Permanent link">&para;</a></h3>
+<p>Se han comparado las tres alternativas planteadas para el Proyecto Intermodular (<strong>GNS3</strong>, <strong>AWS</strong> y <strong>Docker</strong>):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Criterio</th>
+<th style="text-align: left;">GNS3</th>
+<th style="text-align: left;">AWS (Cloud)</th>
+<th style="text-align: left;"><strong>Docker (Elegida)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Consumo de recursos</strong></td>
+<td style="text-align: left;">Alto (virtualiza sistemas completos y routers pesados).</td>
+<td style="text-align: left;">Nulo en local (ejecución en la nube).</td>
+<td style="text-align: left;"><strong>Muy bajo</strong> (comparte núcleo Linux y arranca en segundos).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Coste y autonomía</strong></td>
+<td style="text-align: left;">Gratuito, pero requiere imágenes pesadas difíciles de mover.</td>
+<td style="text-align: left;">Depende de cuenta/créditos AWS Academy o Free Tier.</td>
+<td style="text-align: left;"><strong>100 % gratuito, local y sin dependencia de terceros.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Reproducibilidad</strong></td>
+<td style="text-align: left;">Compleja de replicar exactamente entre el equipo de casa y clase.</td>
+<td style="text-align: left;">Reproducible vía consola o IaC, mayor complejidad inicial.</td>
+<td style="text-align: left;"><strong>Excelente:</strong> un único <code>docker-compose.yml</code> levanta toda la infraestructura.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Aislamiento de red</strong></td>
+<td style="text-align: left;">Excelente en simulación L2/L3 tradicional.</td>
+<td style="text-align: left;">Excelente (VPC, subredes públicas/privadas, Security Groups).</td>
+<td style="text-align: left;"><strong>Muy bueno:</strong> redes bridge personalizadas (<code>frontend_net</code> y <code>backend_net</code>) que aíslan MySQL del exterior.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Idoneidad para un instituto</strong></td>
+<td style="text-align: left;">Orientado a laboratorio de redes, no a despliegue real de servicio.</td>
+<td style="text-align: left;">Requiere presupuesto recurrente en la nube para el centro.</td>
+<td style="text-align: left;"><strong>Ideal:</strong> permite desplegar RiberaTIC en cualquier servidor Linux del IES Ribera del Tajo sin coste.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Justificación de Docker</p>
+<p>Se elige <strong>Docker junto con Docker Compose</strong> porque combina ligereza, coste cero, portabilidad total entre el entorno de desarrollo y un servidor real del instituto, y una segmentación limpia por servicios y redes privadas.</p>
+</div>
+<h3 id="esquema-de-la-arquitectura-prevista">Esquema de la arquitectura prevista<a class="headerlink" href="#esquema-de-la-arquitectura-prevista" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>  [Profesorado / Equipo TIC]                 [Administrador TI]
+              │                                       │
+         HTTPS (443)                           SSH (clave pública)
+              ▼                                       ▼
+  ┌───────────────────────────────────────────────────────────────┐
+  │       Host GNU/Linux + Firewall UFW (80, 443, SSH, 53 LAN)    │
+  │  ┌─────────────────────────────────────────────────────────┐  │
+  │  │                Entorno Docker Compose                   │  │
+  │  │                                                         │  │
+  │  │  ┌───────────────────── frontend_net ─────────────────┐ │  │
+  │  │  │  [DNS local (BIND9)]   [Apache + PHP (RiberaTIC)]  │ │  │
+  │  │  └──────────────────────────────────┬─────────────────┘ │  │
+  │  │          (Apache conectado a ambas  │  redes)           │  │
+  │  │  ┌───────────────────── backend_net (internal) ───────┐ │  │
+  │  │  │  [MySQL / MariaDB]  (puerto 3306 NO expuesto)      │ │  │
+  │  │  └──────────────────────────┬─────────────────────────┘ │  │
+  │  │                             ▼                           │  │
+  │  │            [Volúmenes persistentes + Backups cron]      │  │
+  │  └─────────────────────────────────────────────────────────┘  │
+  └───────────────────────────────────────────────────────────────┘
+</code></pre></div>
+<h2 id="23-alcance-temporal">2.3. Alcance temporal<a class="headerlink" href="#23-alcance-temporal" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Fase</th>
+<th style="text-align: left;">Unidad de Trabajo</th>
+<th style="text-align: left;">Actividades principales</th>
+<th style="text-align: left;">Entregable / Hito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Fase 1</strong></td>
+<td style="text-align: left;"><strong>UT01 — Planteamiento y análisis (RA1)</strong></td>
+<td style="text-align: left;">Detección de necesidad real en el IES Ribera del Tajo, caracterización, contexto, DAFO, alcance, requisitos, configuración de MkDocs y GitHub Pages.</td>
+<td style="text-align: left;">Repositorio GitHub, documentación publicada en GitHub Pages y matriz de trazabilidad.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fase 2</strong></td>
+<td style="text-align: left;"><strong>UT02 — Diseño de la solución (RA2)</strong></td>
+<td style="text-align: left;">Modelo entidad-relación y relacional de BD, diseño de red Docker, arquitectura web y plan de seguridad.</td>
+<td style="text-align: left;">Diagramas E-R, arquitectura definitiva y borrador de <code>docker-compose.yml</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fase 3</strong></td>
+<td style="text-align: left;"><strong>UT03 — Planificación y despliegue base (RA3)</strong></td>
+<td style="text-align: left;">Planificación en Trello, levantamiento de contenedores (Apache/PHP, MySQL, DNS), configuración de SSH y UFW.</td>
+<td style="text-align: left;">Infraestructura Docker funcional y base de datos cargada con datos de prueba.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fase 4</strong></td>
+<td style="text-align: left;"><strong>UT04 — Desarrollo, seguridad y control (RA4)</strong></td>
+<td style="text-align: left;">Programación de módulos PHP (incidencias, inventario, préstamos, login), activación de HTTPS/SSL, scripts de backup y pruebas.</td>
+<td style="text-align: left;">Aplicación RiberaTIC operativa, pruebas de restauración y registro de incidencias.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fase 5</strong></td>
+<td style="text-align: left;"><strong>UT05 — Memoria final y defensa (RA1–RA4)</strong></td>
+<td style="text-align: left;">Consolidación de resultados, conclusiones, bibliografía y presentación oral.</td>
+<td style="text-align: left;">Memoria web final en GitHub Pages y defensa del proyecto.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="24-alcance-de-recursos-y-presupuesto">2.4. Alcance de recursos y presupuesto<a class="headerlink" href="#24-alcance-de-recursos-y-presupuesto" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Equipo y roles:</strong> En esta fase de caracterización, el proyecto se plantea de forma <strong>individual</strong> por <strong>Alejandro Flox Díaz</strong> (asumiendo los roles de administración de sistemas, bases de datos, web, redes, seguridad y documentación), bajo la supervisión de <strong>María Lidia Amor Pintado</strong>, con una estructura modular preparada para escalar a trabajo colaborativo en grupo en el segundo trimestre.</li>
+<li><strong>Recursos materiales:</strong> Ordenador personal y equipos del aula de ASIR del IES Ribera del Tajo, Visual Studio Code, Docker, Git, GitHub y navegador web.</li>
+<li><strong>Presupuesto estimado:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Concepto</th>
+<th style="text-align: center;">Fase educativa (ASIR)</th>
+<th style="text-align: center;">Despliegue real en el instituto (estimación anual)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Licencias de software (Linux, Docker, Apache, PHP, MySQL, Git, MkDocs)</td>
+<td style="text-align: center;">0 €</td>
+<td style="text-align: center;">0 € (Software libre / Open Source)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Servidor / Hosting (equipo local en clase / servidor local existente o mini-PC en el centro)</td>
+<td style="text-align: center;">0 €</td>
+<td style="text-align: center;">0 € (reutilizando servidor del departamento) o ~180 €/año (VPS)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Certificado SSL / DNS interno</td>
+<td style="text-align: center;">0 €</td>
+<td style="text-align: center;">0 € (Let's Encrypt / DNS local del centro)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total estimado</strong></td>
+<td style="text-align: center;"><strong>0 €</strong></td>
+<td style="text-align: center;"><strong>0 € – 180 €/año</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="25-requisitos-del-sistema">2.5. Requisitos del sistema<a class="headerlink" href="#25-requisitos-del-sistema" title="Permanent link">&para;</a></h2>
+<h3 id="requisitos-funcionales-rf">Requisitos Funcionales (RF)<a class="headerlink" href="#requisitos-funcionales-rf" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Nombre</th>
+<th style="text-align: left;">Descripción</th>
+<th style="text-align: center;">Prioridad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>RF-001</strong></td>
+<td style="text-align: left;">Gestión de incidencias (CRUD)</td>
+<td style="text-align: left;">El sistema permitirá registrar nuevas incidencias indicando aula, equipo, categoría, prioridad y descripción, así como actualizar su estado (<em>Abierta</em>, <em>En proceso</em>, <em>Resuelta</em>) y añadir notas técnicas.</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-002</strong></td>
+<td style="text-align: left;">Búsqueda y filtrado de incidencias</td>
+<td style="text-align: left;">Los usuarios podrán buscar y filtrar incidencias por aula, estado, prioridad, equipo o fecha.</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-003</strong></td>
+<td style="text-align: left;">Gestión de inventario de aulas y equipos</td>
+<td style="text-align: left;">El equipo TIC y el administrador podrán dar de alta, modificar y consultar aulas y equipos con su código de inventario, tipo, ubicación y estado.</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-004</strong></td>
+<td style="text-align: left;">Gestión de préstamos de material</td>
+<td style="text-align: left;">El sistema permitirá registrar préstamos temporales de equipos (portátiles, proyectores, periféricos), controlar la fecha prevista de devolución y marcar la devolución.</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-005</strong></td>
+<td style="text-align: left;">Autenticación y control de roles</td>
+<td style="text-align: left;">El acceso requerirá inicio de sesión con usuario y contraseña, aplicando permisos distintos para <strong>Profesorado</strong>, <strong>Técnico TIC</strong> y <strong>Administrador</strong>.</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-006</strong></td>
+<td style="text-align: left;">Panel resumen de estado</td>
+<td style="text-align: left;">La aplicación mostrará un panel con el resumen de incidencias abiertas, equipos en reparación y préstamos activos mediante consultas PHP a la base de datos.</td>
+<td style="text-align: center;">Media</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-007</strong></td>
+<td style="text-align: left;">Servicios de red y administración remota</td>
+<td style="text-align: left;">La infraestructura ofrecerá resolución DNS interna (<code>riberatic.local</code>), acceso remoto seguro por SSH con claves y servicio web Apache.</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-008</strong></td>
+<td style="text-align: left;">Copias de seguridad automatizadas</td>
+<td style="text-align: left;">El sistema ejecutará scripts programados para respaldar diariamente la base de datos y facilitar su restauración ante incidencias.</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+</tbody>
+</table>
+<h3 id="requisitos-no-funcionales-rnf">Requisitos No Funcionales (RNF)<a class="headerlink" href="#requisitos-no-funcionales-rnf" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Categoría</th>
+<th style="text-align: left;">Descripción</th>
+<th style="text-align: center;">Prioridad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>RNF-001</strong></td>
+<td style="text-align: left;">Rendimiento</td>
+<td style="text-align: left;">Las páginas principales de consulta e inventario deben cargar en menos de <strong>2 segundos</strong> en red local.</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-002</strong></td>
+<td style="text-align: left;">Usabilidad</td>
+<td style="text-align: left;">Diseño web <strong>responsive</strong>, cómodo de usar tanto desde ordenadores de aula como desde teléfonos móviles del profesorado.</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-003</strong></td>
+<td style="text-align: left;">Disponibilidad y respaldo</td>
+<td style="text-align: left;">Backup diario automático de la base de datos con retención mínima de 7 días y almacenamiento en volúmenes persistentes.</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-004</strong></td>
+<td style="text-align: left;">Seguridad en comunicaciones</td>
+<td style="text-align: left;">Tráfico web cifrado obligatoriamente con <strong>HTTPS/SSL</strong> (redirección HTTP → HTTPS) y acceso SSH únicamente mediante claves públicas.</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-005</strong></td>
+<td style="text-align: left;">Aislamiento y cortafuegos</td>
+<td style="text-align: left;">Cortafuegos (<code>ufw</code>/<code>iptables</code>) en el host y redes Docker personalizadas (<code>frontend_net</code> / <code>backend_net</code>) que impidan el acceso externo al puerto 3306 de MySQL.</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-006</strong></td>
+<td style="text-align: left;">Portabilidad y seguridad de credenciales</td>
+<td style="text-align: left;">Despliegue completo reproducible con <code>docker-compose.yml</code>, contraseñas almacenadas con hash seguro (<code>password_hash</code>) y secretos en <code>.env</code> excluidos del repositorio Git.</td>
+<td style="text-align: center;">Alta</td>
+</tr>
+</tbody>
+</table>
+<h3 id="requisitos-de-negocio-centro-rn">Requisitos de Negocio / Centro (RN)<a class="headerlink" href="#requisitos-de-negocio-centro-rn" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID</th>
+<th style="text-align: left;">Nombre</th>
+<th style="text-align: left;">Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>RN-001</strong></td>
+<td style="text-align: left;">Reducción del tiempo de resolución</td>
+<td style="text-align: left;">Disminuir el tiempo en que un equipo de aula permanece averiado gracias a la centralización de avisos y prioridades.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RN-002</strong></td>
+<td style="text-align: left;">Cumplimiento RGPD / LOPDGDD</td>
+<td style="text-align: left;">Almacenar únicamente los datos identificativos mínimos del personal autorizado, sin recoger datos innecesarios del alumnado, protegiendo accesos y copias de seguridad.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RN-003</strong></td>
+<td style="text-align: left;">Control patrimonial del centro</td>
+<td style="text-align: left;">Mantener un inventario fiable y un historial de préstamos que evite extravíos de portátiles y material de talleres.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RN-004</strong></td>
+<td style="text-align: left;">Sostenibilidad económica</td>
+<td style="text-align: left;">Garantizar un coste de licencias de <strong>0 €</strong> basado en software libre y documentación abierta mantenible por el centro.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="26-especificacion-de-requisitos-por-modulos">2.6. Especificación de requisitos por módulos<a class="headerlink" href="#26-especificacion-de-requisitos-por-modulos" title="Permanent link">&para;</a></h2>
+<h3 id="asgbd-administracion-de-sistemas-gestores-de-bases-de-datos">ASGBD (Administración de Sistemas Gestores de Bases de Datos)<a class="headerlink" href="#asgbd-administracion-de-sistemas-gestores-de-bases-de-datos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Instalación y configuración de <strong>MySQL / MariaDB</strong> en contenedor Docker con volumen persistente y codificación <code>utf8mb4</code>.</li>
+<li>Diseño y creación de la estructura relacional de tablas principales: <code>aulas</code>, <code>equipos</code>, <code>incidencias</code>, <code>prestamos</code> y <code>usuarios</code>, con claves primarias, foráneas e integridad referencial.</li>
+<li>Configuración de seguridad y control de acceso mediante un usuario específico de aplicación con privilegios limitados únicamente a la base de datos <code>riberatic</code>.</li>
+<li>Script automático de copias de seguridad (<code>mysqldump</code>) con compresión y rotación básica.</li>
+</ul>
+<h3 id="aso-administracion-de-sistemas-operativos">ASO (Administración de Sistemas Operativos)<a class="headerlink" href="#aso-administracion-de-sistemas-operativos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Instalación y configuración de sistema operativo <strong>GNU/Linux (Ubuntu Server / Debian)</strong> como host del entorno virtualizado <strong>Docker y Docker Compose</strong>.</li>
+<li>Gestión de usuarios administrativos no-root, grupos, permisos de ficheros y volúmenes persistentes (<code>chmod</code>, <code>chown</code>).</li>
+<li>Configuración y control de servicios del sistema (Docker, Apache, MySQL, registros de logs y políticas de reinicio automático).</li>
+<li>Scripting en <strong>Bash</strong> programado con <code>cron</code> para copias de seguridad y tareas básicas de mantenimiento y comprobación de estado.</li>
+</ul>
+<h3 id="iaw-implantacion-de-aplicaciones-web">IAW (Implantación de Aplicaciones Web)<a class="headerlink" href="#iaw-implantacion-de-aplicaciones-web" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Instalación y configuración del servidor web <strong>Apache</strong> con soporte <strong>PHP 8.x</strong> y VirtualHosts.</li>
+<li>Implantación de la aplicación web <strong>RiberaTIC</strong> en HTML5, CSS3 y PHP a medida (elegida frente a un CMS genérico por su ligereza, ausencia de plugins innecesarios y ajuste exacto al modelo de tickets, inventario y préstamos) con diseño <em>responsive</em>.</li>
+<li>Administración de usuarios, sesiones y control de acceso por roles (Profesorado, Técnico TIC y Administrador).</li>
+<li>Acceso seguro a la base de datos MySQL/MariaDB desde PHP mediante <strong>PDO</strong> con sentencias preparadas (<em>prepared statements</em>) para prevenir inyección SQL.</li>
+<li>Control de versiones del código y la documentación mediante <strong>Git y GitHub</strong>.</li>
+</ul>
+<h3 id="servicios-de-red-e-internet">Servicios de Red e Internet<a class="headerlink" href="#servicios-de-red-e-internet" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Configuración de <strong>OpenSSH</strong> para acceso remoto seguro al servidor anfitrión.</li>
+<li>Configuración de servicio <strong>DNS básico</strong> (resolución interna <code>riberatic.local</code> con BIND9/dnsmasq y resolución interna de nombres entre contenedores Docker).</li>
+<li>Configuración de <strong>Apache</strong> como servidor web en puertos estándar HTTP (80 con redirección permanente) y HTTPS (443).</li>
+</ul>
+<h3 id="seguridad-y-alta-disponibilidad">Seguridad y Alta Disponibilidad<a class="headerlink" href="#seguridad-y-alta-disponibilidad" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Redes Docker personalizadas:</strong> separación en <code>frontend_net</code> (servidor web) y <code>backend_net</code> (red interna aislada para MySQL, sin exposición del puerto 3306 al exterior).</li>
+<li><strong>Cortafuegos:</strong> configuración de <code>ufw</code>/<code>iptables</code> en el servidor host con política restrictiva por defecto (solo puertos 80, 443 y SSH, más puerto 53 TCP/UDP restringido únicamente a la red local del centro para el DNS interno).</li>
+<li><strong>HTTPS/SSL y acceso seguro:</strong> certificados TLS en Apache y autenticación SSH mediante clave pública/privada deshabilitando acceso directo de <code>root</code>.</li>
+<li><strong>Técnicas criptográficas:</strong> hashing seguro de contraseñas en PHP (<code>bcrypt</code>/<code>Argon2</code>), cifrado de comunicaciones y gestión de credenciales en <code>.env</code> fuera de Git.</li>
+<li><strong>Análisis básico de amenazas:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Amenaza</th>
+<th style="text-align: left;">Impacto</th>
+<th style="text-align: left;">Medida de protección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Exposición directa de la base de datos</td>
+<td style="text-align: left;">Robo o borrado del inventario y usuarios</td>
+<td style="text-align: left;">Red Docker <code>backend_net</code> interna y puerto 3306 cerrado al exterior.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Inyección SQL en formularios web</td>
+<td style="text-align: left;">Acceso no autorizado o corrupción de tablas</td>
+<td style="text-align: left;">Consultas parametrizadas mediante PDO en PHP y validación de entradas.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ataques de fuerza bruta sobre SSH o login</td>
+<td style="text-align: left;">Compromiso del servidor o cuentas TIC</td>
+<td style="text-align: left;">SSH solo con claves públicas (sin contraseña ni <code>root</code>) y contraseñas robustas con hash.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Intercepción de credenciales en la red del centro</td>
+<td style="text-align: left;">Captura de sesiones de profesorado/técnicos</td>
+<td style="text-align: left;">Cifrado obligatorio HTTPS/SSL con redirección automática desde HTTP.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pérdida de datos por fallo de hardware o borrado</td>
+<td style="text-align: left;">Pérdida del historial de incidencias e inventario</td>
+<td style="text-align: left;">Volúmenes persistentes Docker + backup automático diario (<code>mysqldump</code>) verificado.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="27-matriz-de-trazabilidad-de-requisitos">2.7. Matriz de trazabilidad de requisitos<a class="headerlink" href="#27-matriz-de-trazabilidad-de-requisitos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">ID Requisito</th>
+<th style="text-align: left;">Descripción</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: center;">ASGBD</th>
+<th style="text-align: center;">ASO</th>
+<th style="text-align: center;">IAW</th>
+<th style="text-align: center;">Serv. Red</th>
+<th style="text-align: center;">Seguridad</th>
+<th style="text-align: left;">Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>RF-001</strong></td>
+<td style="text-align: left;">Gestión de incidencias por aula y equipo (CRUD)</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-002</strong></td>
+<td style="text-align: left;">Búsqueda y filtrado de incidencias</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-003</strong></td>
+<td style="text-align: left;">Gestión de inventario de aulas y equipos</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-004</strong></td>
+<td style="text-align: left;">Gestión de préstamos y devoluciones de material</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-005</strong></td>
+<td style="text-align: left;">Autenticación y control de roles (Profesor/TIC/Admin)</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-006</strong></td>
+<td style="text-align: left;">Panel resumen de estado con consultas PHP a BD</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-007</strong></td>
+<td style="text-align: left;">Servicios de red (DNS interno, SSH, Apache)</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RF-008</strong></td>
+<td style="text-align: left;">Copias de seguridad automatizadas mediante script</td>
+<td style="text-align: left;">Funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-001</strong></td>
+<td style="text-align: left;">Tiempo de carga &lt; 2 segundos</td>
+<td style="text-align: left;">No funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-002</strong></td>
+<td style="text-align: left;">Diseño web <em>responsive</em> (móvil y escritorio)</td>
+<td style="text-align: left;">No funcional</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-003</strong></td>
+<td style="text-align: left;">Backup diario automático y volúmenes persistentes</td>
+<td style="text-align: left;">No funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-004</strong></td>
+<td style="text-align: left;">Comunicaciones cifradas (HTTPS/SSL y SSH con claves)</td>
+<td style="text-align: left;">No funcional</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-005</strong></td>
+<td style="text-align: left;">Cortafuegos UFW y aislamiento con redes Docker</td>
+<td style="text-align: left;">No funcional</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RNF-006</strong></td>
+<td style="text-align: left;">Portabilidad Docker Compose, hashes y <code>.env</code> seguro</td>
+<td style="text-align: left;">No funcional</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RN-001</strong></td>
+<td style="text-align: left;">Reducción del tiempo de resolución de averías</td>
+<td style="text-align: left;">Negocio</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RN-002</strong></td>
+<td style="text-align: left;">Cumplimiento RGPD / LOPDGDD</td>
+<td style="text-align: left;">Negocio</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RN-003</strong></td>
+<td style="text-align: left;">Control patrimonial de equipos y préstamos</td>
+<td style="text-align: left;">Negocio</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RN-004</strong></td>
+<td style="text-align: left;">Sostenibilidad económica con software libre (0 €)</td>
+<td style="text-align: left;">Negocio</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: center;">✓</td>
+<td style="text-align: left;">Planificado</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cobertura verificada:</strong> los <strong>18 requisitos</strong> están cubiertos por al menos un módulo del ciclo (<strong>ASGBD:</strong> 14 · <strong>ASO:</strong> 9 · <strong>IAW:</strong> 15 · <strong>Servicios de Red:</strong> 5 · <strong>Seguridad:</strong> 9).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

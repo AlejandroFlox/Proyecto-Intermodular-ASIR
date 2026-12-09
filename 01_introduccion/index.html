@@ -1,0 +1,1048 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Planteamiento y documentación técnica del Proyecto Intermodular de ASIR — Plataforma de gestión de incidencias, inventario y préstamo de equipos para el IES Ribera del Tajo (Talavera de la Reina)">
+      
+      
+        <meta name="author" content="Alejandro Flox Díaz">
+      
+      
+        <link rel="canonical" href="https://alejandroflox.github.io/Proyecto-Intermodular-ASIR/01_introduccion/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../02_marco_tecnologico/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>1. Introducción - RiberaTIC - Proyecto Intermodular ASIR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-introduccion" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="RiberaTIC - Proyecto Intermodular ASIR" class="md-header__button md-logo" aria-label="RiberaTIC - Proyecto Intermodular ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RiberaTIC - Proyecto Intermodular ASIR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Introducción
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AlejandroFlox/Proyecto-Intermodular-ASIR" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AlejandroFlox/Proyecto-Intermodular-ASIR
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="RiberaTIC - Proyecto Intermodular ASIR" class="md-nav__button md-logo" aria-label="RiberaTIC - Proyecto Intermodular ASIR" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RiberaTIC - Proyecto Intermodular ASIR
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AlejandroFlox/Proyecto-Intermodular-ASIR" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AlejandroFlox/Proyecto-Intermodular-ASIR
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-titulo-del-reto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Título del reto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Contexto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-problematica-o-necesidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Problemática o necesidad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Objetivos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4. Objetivos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivo-general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivo general
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objetivos-especificos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivos específicos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-interesados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5. Interesados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-mapa-de-interesados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6. Mapa de interesados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-analisis-del-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7. Análisis del contexto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-analisis-dafo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8. Análisis DAFO
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_marco_tecnologico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Marco Tecnológico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../entorno-tecnologico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Entorno tecnológico
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_desarrollo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Desarrollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_resultados/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Resultados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_conclusiones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Conclusiones y mejoras futuras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06_bibliografia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Bibliografía
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07_anexos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Anexos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-titulo-del-reto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1. Título del reto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2. Contexto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-problematica-o-necesidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3. Problemática o necesidad
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-objetivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4. Objetivos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4. Objetivos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objetivo-general" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivo general
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objetivos-especificos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objetivos específicos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-interesados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5. Interesados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-mapa-de-interesados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6. Mapa de interesados
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-analisis-del-contexto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7. Análisis del contexto
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-analisis-dafo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8. Análisis DAFO
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="1-introduccion">1. Introducción<a class="headerlink" href="#1-introduccion" title="Permanent link">&para;</a></h1>
+<h2 id="11-titulo-del-reto">1.1. Título del reto<a class="headerlink" href="#11-titulo-del-reto" title="Permanent link">&para;</a></h2>
+<p><strong>RiberaTIC: Infraestructura TI y plataforma web centralizada de gestión de incidencias informáticas, inventario y préstamo de equipos para el IES Ribera del Tajo (Talavera de la Reina).</strong></p>
+<h2 id="12-contexto">1.2. Contexto<a class="headerlink" href="#12-contexto" title="Permanent link">&para;</a></h2>
+<p>El <strong>IES Ribera del Tajo</strong> es un centro educativo público situado en la <strong>Calle Templarios, 39 de Talavera de la Reina (Toledo, Castilla-La Mancha)</strong>. Además de ESO y Bachillerato, el centro es un referente comarcal y regional en Formación Profesional de la familia de <strong>Informática y Comunicaciones</strong>, impartiendo los ciclos de <strong>SMR</strong> (Sistemas Microinformáticos y Redes), <strong>ASIR</strong> (Administración de Sistemas Informáticos en Red), <strong>DAM</strong> (Desarrollo de Aplicaciones Multiplataforma) y <strong>DAW</strong> (Desarrollo de Aplicaciones Web).</p>
+<p>Debido a su elevado perfil tecnológico, el instituto gestiona diariamente un parque amplio y heterogéneo de recursos: múltiples aulas de informática, puestos de alumnado, proyectores, pizarras digitales, equipamiento de red en talleres y carros de portátiles o periféricos destinados a préstamos temporales entre distintos grupos y turnos.</p>
+<p>En el escenario de partida del proyecto, el departamento y la coordinación TIC del centro carecen de una plataforma centralizada propia para coordinar todo este ciclo de trabajo: los avisos de averías se transmiten por canales informales (comentarios en el pasillo, notas en papel o correos electrónicos dispersos), el inventario se mantiene en hojas de cálculo desactualizadas y no existe un control trazable sobre los equipos prestados ni una infraestructura propia administrada con copias de seguridad y seguridad unificada.</p>
+<h2 id="13-problematica-o-necesidad">1.3. Problemática o necesidad<a class="headerlink" href="#13-problematica-o-necesidad" title="Permanent link">&para;</a></h2>
+<p>Antes de plantear cualquier solución técnica, se identifican las siguientes necesidades y problemas reales del entorno del centro:</p>
+<ul>
+<li><strong>Ausencia de trazabilidad en las incidencias:</strong> Cuando un ordenador, proyector o punto de red falla en un aula, no existe un registro único donde consultar si el problema ya fue comunicado, quién está atendiéndolo o cuándo volverá a estar operativo.</li>
+<li><strong>Pérdida de tiempo lectivo en las aulas:</strong> El profesorado y el alumnado descubren con frecuencia un equipo averiado al comenzar la clase, viéndose obligados a reorganizar puestos o improvisar alternativas.</li>
+<li><strong>Inventario fragmentado y desactualizado:</strong> La información sobre qué equipos hay en cada aula, su estado (operativo, en reparación, baja) y su historial de averías se encuentra repartida en documentos sueltos sin actualización simultánea.</li>
+<li><strong>Falta de control en el préstamo de material:</strong> El préstamo de portátiles, adaptadores, cables, switches de prácticas o periféricos se gestiona de forma manual, dificultando saber qué docente o aula tiene cada recurso y cuándo debe devolverse.</li>
+<li><strong>Imposibilidad de priorizar y analizar fallos recurrentes:</strong> Sin un histórico organizado, resulta muy difícil detectar qué aulas acumulan más averías o qué equipos requieren sustitución prioritaria.</li>
+<li><strong>Falta de control de acceso y respaldo de la información:</strong> Al depender de archivos locales o comunicaciones dispersas, no se garantiza la integridad, la privacidad ni la recuperación de la información ante un borrado accidental o un fallo del equipo donde se almacena.</li>
+</ul>
+<h2 id="14-objetivos">1.4. Objetivos<a class="headerlink" href="#14-objetivos" title="Permanent link">&para;</a></h2>
+<h3 id="objetivo-general">Objetivo general<a class="headerlink" href="#objetivo-general" title="Permanent link">&para;</a></h3>
+<p>Diseñar, implantar, asegurar y documentar desde cero una <strong>infraestructura completa de TI virtualizada</strong> y una <strong>plataforma web centralizada (<em>RiberaTIC</em>)</strong> que permita al <strong>IES Ribera del Tajo</strong> gestionar de forma ordenada las incidencias informáticas por aula, el inventario de equipos y el préstamo temporal de material, integrando las competencias de los cinco módulos del ciclo de ASIR.</p>
+<h3 id="objetivos-especificos">Objetivos específicos<a class="headerlink" href="#objetivos-especificos" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>OE-01 (Infraestructura reproducible):</strong> Desplegar desde cero una infraestructura Linux contenerizada mediante <strong>Docker y Docker Compose</strong>, reproducible en cualquier servidor del centro o aula de prácticas.</li>
+<li><strong>OE-02 (Gestión centralizada de incidencias):</strong> Implantar un sistema de tickets por aula y equipo que reduzca a un único punto el registro, asignación, seguimiento (Abierta / En proceso / Resuelta) e historial de averías.</li>
+<li><strong>OE-03 (Inventario y préstamos trazables):</strong> Crear un catálogo estructurado de aulas, equipos y material prestable con registro de préstamos, fechas de devolución y estado actualizado en tiempo real.</li>
+<li><strong>OE-04 (Control de acceso por roles):</strong> Diferenciar al menos tres perfiles de usuario —<strong>Profesorado</strong>, <strong>Técnico TIC</strong> y <strong>Administrador</strong>— garantizando que cada perfil acceda únicamente a las funciones que le corresponden.</li>
+<li><strong>OE-05 (Servicios de red y seguridad por capas):</strong> Configurar acceso remoto seguro mediante <strong>SSH con claves</strong>, resolución DNS, servidor web <strong>Apache sobre HTTPS/SSL</strong>, cortafuegos y aislamiento de la base de datos en una red Docker privada.</li>
+<li><strong>OE-06 (Automatización y respaldo):</strong> Desarrollar scripts automatizados en <strong>Bash</strong> que realicen copias de seguridad diarias de la base de datos con retención y procedimiento de restauración probado.</li>
+</ol>
+<h2 id="15-interesados">1.5. Interesados<a class="headerlink" href="#15-interesados" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Interesado</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Relación con el proyecto</th>
+<th style="text-align: center;">Interés</th>
+<th style="text-align: center;">Influencia</th>
+<th style="text-align: left;">Necesidad principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Equipo directivo del IES Ribera del Tajo</strong></td>
+<td style="text-align: left;">Primario</td>
+<td style="text-align: left;">Patrocinador institucional del centro</td>
+<td style="text-align: center;">Alto</td>
+<td style="text-align: center;">Alto</td>
+<td style="text-align: left;">Mejorar el funcionamiento de las aulas técnicas, controlar los activos del centro y cumplir la normativa de protección de datos sin costes de licencias.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Coordinación y equipo técnico TIC</strong></td>
+<td style="text-align: left;">Primario</td>
+<td style="text-align: left;">Usuarios gestores / Operadores del sistema</td>
+<td style="text-align: center;">Alto</td>
+<td style="text-align: center;">Alto</td>
+<td style="text-align: left;">Centralizar todos los avisos, priorizar averías, mantener actualizado el inventario y llevar el control de préstamos y reparaciones.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Profesorado del centro (especialmente familia Informática)</strong></td>
+<td style="text-align: left;">Primario</td>
+<td style="text-align: left;">Usuarios solicitantes</td>
+<td style="text-align: center;">Alto</td>
+<td style="text-align: center;">Medio</td>
+<td style="text-align: left;">Reportar incidencias en menos de un minuto desde cualquier equipo o móvil y consultar el estado de sus avisos y material disponible.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Alumno desarrollador (Alejandro Flox Díaz)</strong></td>
+<td style="text-align: left;">Primario</td>
+<td style="text-align: left;">Responsable técnico del proyecto</td>
+<td style="text-align: center;">Alto</td>
+<td style="text-align: center;">Alto</td>
+<td style="text-align: left;">Diseñar, implantar, asegurar y documentar una solución real que demuestre las competencias de todos los módulos de ASIR.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tutora de PIMAS y profesorado de ASIR</strong></td>
+<td style="text-align: left;">Primario</td>
+<td style="text-align: left;">Supervisión y evaluación académica</td>
+<td style="text-align: center;">Alto</td>
+<td style="text-align: center;">Alto</td>
+<td style="text-align: left;">Validar el planteamiento real del entorno cercano, el rigor técnico intermodular y la correcta publicación en GitHub Pages.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Alumnado del instituto</strong></td>
+<td style="text-align: left;">Secundario</td>
+<td style="text-align: left;">Beneficiarios indirectos</td>
+<td style="text-align: center;">Alto</td>
+<td style="text-align: center;">Bajo</td>
+<td style="text-align: left;">Disponer de ordenadores, proyectores y aulas operativas sin interrupciones durante las clases prácticas.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Consejería de Educación de Castilla-La Mancha</strong></td>
+<td style="text-align: left;">Secundario</td>
+<td style="text-align: left;">Administración educativa titular</td>
+<td style="text-align: center;">Medio</td>
+<td style="text-align: center;">Alto</td>
+<td style="text-align: left;">Garantizar el buen mantenimiento de las dotaciones informáticas públicas y el cumplimiento del RGPD/LOPDGDD.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="16-mapa-de-interesados">1.6. Mapa de interesados<a class="headerlink" href="#16-mapa-de-interesados" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Nivel de influencia / interés</th>
+<th style="text-align: left;">Interesados</th>
+<th style="text-align: left;">Estrategia de gestión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Alta influencia · Alto interés</strong></td>
+<td style="text-align: left;">Equipo directivo, Coordinación TIC, Alumno desarrollador, Tutora y tribunal ASIR</td>
+<td style="text-align: left;"><strong>Gestionar de cerca:</strong> seguimiento continuo, validación de requisitos, pruebas funcionales y documentación actualizada en cada hito.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Alta influencia · Interés medio</strong></td>
+<td style="text-align: left;">Consejería de Educación de CLM</td>
+<td style="text-align: left;"><strong>Mantener satisfechos:</strong> garantizar cumplimiento normativo (RGPD/LOPDGDD) y uso de software libre sin coste adicional.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Influencia media/baja · Alto interés</strong></td>
+<td style="text-align: left;">Profesorado y alumnado del centro</td>
+<td style="text-align: left;"><strong>Mantener informados:</strong> diseñar una interfaz clara, rápida y <em>responsive</em> que facilite el alta de incidencias sin fricción.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="17-analisis-del-contexto">1.7. Análisis del contexto<a class="headerlink" href="#17-analisis-del-contexto" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Contexto institucional y organizativo:</strong> El IES Ribera del Tajo es un instituto público dependiente de la Consejería de Educación, Cultura y Deportes de Castilla-La Mancha. Alberga una comunidad educativa extensa y una oferta consolidada de Formación Profesional Informática (SMR, ASIR, DAM, DAW), lo que genera un uso intensivo diario de equipos, redes y talleres en horarios continuos.</li>
+<li><strong>Contexto tecnológico:</strong> El centro cuenta con aulas equipadas con ordenadores de sobremesa, red local, dispositivos audiovisuales y portátiles compartidos, pero carece de un portal propio ligero y unificado de gestión de incidencias, inventario y préstamos administrado internamente con infraestructura virtualizada, aislamiento de red y respaldos programados.</li>
+<li><strong>Contexto del sector educativo:</strong> Los centros de FP de informática están inmersos en procesos de digitalización interna y gestión eficiente de recursos. Muchas soluciones comerciales de <em>helpdesk</em> e inventario (ServiceNow, Jira Service Management, Freshservice) implican licencias de pago o una complejidad desproporcionada para un instituto, mientras que una solución propia con software libre resulta ágil, transparente y mantenible por el propio departamento de Informática.</li>
+<li><strong>Contexto social y geográfico (Talavera de la Reina):</strong> Situado en <strong>Talavera de la Reina</strong> (Toledo, ciudad de referencia del oeste de Castilla-La Mancha con más de 80.000 habitantes), el IES Ribera del Tajo atrae alumnado tanto del núcleo urbano como de numerosos municipios de la comarca (Tierras de Talavera, Sierra de San Vicente y La Jara). Mejorar la disponibilidad de los recursos informáticos repercute directamente en la calidad de la formación técnica de los futuros profesionales TIC de la comarca.</li>
+</ul>
+<h2 id="18-analisis-dafo">1.8. Análisis DAFO<a class="headerlink" href="#18-analisis-dafo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;"><strong>Factores Positivos</strong></th>
+<th style="text-align: left;"><strong>Factores Negativos</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Análisis Interno</strong></td>
+<td style="text-align: left;"><strong>FORTALEZAS (F)</strong><br>• <strong>F1.</strong> Conocimiento directo y real de las aulas y necesidades del IES Ribera del Tajo.<br>• <strong>F2.</strong> Departamento de Informática con perfil técnico capacitado para mantener la herramienta.<br>• <strong>F3.</strong> Diseño a medida, ligero y enfocado exactamente a incidencias, inventario y préstamos.<br>• <strong>F4.</strong> Coste cero en licencias gracias al uso exclusivo de software libre (<em>open source</em>).</td>
+<td style="text-align: left;"><strong>DEBILIDADES (D)</strong><br>• <strong>D1.</strong> Inexistencia previa de infraestructura propia dedicada para esta plataforma.<br>• <strong>D2.</strong> Tiempo limitado de la coordinación TIC y del curso académico para desarrollo e implantación.<br>• <strong>D3.</strong> Inventario inicial disperso que requiere una carga y normalización previa.<br>• <strong>D4.</strong> Resistencia inicial al cambio si el formulario no resulta rápido e intuitivo para el profesorado.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Análisis Externo</strong></td>
+<td style="text-align: left;"><strong>OPORTUNIDADES (O)</strong><br>• <strong>O1.</strong> Ecosistema maduro de software libre (Linux, Docker, Apache, PHP, MySQL) con gran documentación.<br>• <strong>O2.</strong> Posibilidad de reutilizar hardware existente del centro o un servidor local Linux.<br>• <strong>O3.</strong> Potencial de evolución futura hacia otros departamentos o centros educativos de la comarca.<br>• <strong>O4.</strong> Impulso a la digitalización y sostenibilidad (prolongar la vida útil de equipos mediante mantenimiento preventivo).</td>
+<td style="text-align: left;"><strong>AMENAZAS (A)</strong><br>• <strong>A1.</strong> Riesgos de ciberseguridad (accesos no autorizados, inyección SQL, fuerza bruta, pérdida de datos).<br>• <strong>A2.</strong> Exigencias legales en protección de datos personales (RGPD / LOPDGDD).<br>• <strong>A3.</strong> Posibles caídas de red o cortes eléctricos en el centro si no existen copias de seguridad.<br>• <strong>A4.</strong> Desactualización futura del software si no se documenta bien el mantenimiento y despliegue.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Conclusión estratégica del DAFO</p>
+<p><strong>RiberaTIC</strong> convierte la principal debilidad (<strong>D1–D3</strong>) en una oportunidad de aprendizaje e implantación real (<strong>O1–O2</strong>), utilizando contenedores Docker y software libre para eliminar costes de licencias (<strong>F4</strong>) e incorporando seguridad por diseño y backups automáticos desde el inicio para neutralizar las amenazas (<strong>A1–A3</strong>). Además, al ser un proyecto concebido para el propio <strong>IES Ribera del Tajo</strong>, su adopción puede validarse directamente con el profesorado y la coordinación TIC del centro.</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
