@@ -64,14 +64,14 @@ Se han comparado las tres alternativas planteadas para el Proyecto Intermodular 
          HTTPS (443)                           SSH (clave pública)
               ▼                                       ▼
   ┌───────────────────────────────────────────────────────────────┐
-  │                 Host GNU/Linux + Firewall UFW                 │
+  │       Host GNU/Linux + Firewall UFW (80, 443, SSH, 53 LAN)    │
   │  ┌─────────────────────────────────────────────────────────┐  │
   │  │                Entorno Docker Compose                   │  │
   │  │                                                         │  │
   │  │  ┌───────────────────── frontend_net ─────────────────┐ │  │
-  │  │  │  [Apache + PHP (RiberaTIC)]   [DNS local (BIND9)]  │ │  │
-  │  │  └──────────────────────────┬─────────────────────────┘ │  │
-  │  │                             │                           │  │
+  │  │  │  [DNS local (BIND9)]   [Apache + PHP (RiberaTIC)]  │ │  │
+  │  │  └──────────────────────────────────┬─────────────────┘ │  │
+  │  │          (Apache conectado a ambas  │  redes)           │  │
   │  │  ┌───────────────────── backend_net (internal) ───────┐ │  │
   │  │  │  [MySQL / MariaDB]  (puerto 3306 NO expuesto)      │ │  │
   │  │  └──────────────────────────┬─────────────────────────┘ │  │
@@ -155,9 +155,10 @@ Se han comparado las tres alternativas planteadas para el Proyecto Intermodular 
 
 ### IAW (Implantación de Aplicaciones Web)
 - Instalación y configuración del servidor web **Apache** con soporte **PHP 8.x** y VirtualHosts.
-- Implantación de la aplicación web **RiberaTIC** en HTML5, CSS3 y PHP con diseño *responsive*.
+- Implantación de la aplicación web **RiberaTIC** en HTML5, CSS3 y PHP a medida (elegida frente a un CMS genérico por su ligereza, ausencia de plugins innecesarios y ajuste exacto al modelo de tickets, inventario y préstamos) con diseño *responsive*.
 - Administración de usuarios, sesiones y control de acceso por roles (Profesorado, Técnico TIC y Administrador).
 - Acceso seguro a la base de datos MySQL/MariaDB desde PHP mediante **PDO** con sentencias preparadas (*prepared statements*) para prevenir inyección SQL.
+- Control de versiones del código y la documentación mediante **Git y GitHub**.
 
 ### Servicios de Red e Internet
 - Configuración de **OpenSSH** para acceso remoto seguro al servidor anfitrión.
@@ -166,7 +167,7 @@ Se han comparado las tres alternativas planteadas para el Proyecto Intermodular 
 
 ### Seguridad y Alta Disponibilidad
 - **Redes Docker personalizadas:** separación en `frontend_net` (servidor web) y `backend_net` (red interna aislada para MySQL, sin exposición del puerto 3306 al exterior).
-- **Cortafuegos:** configuración de `ufw`/`iptables` en el servidor host con política restrictiva por defecto (solo puertos 80, 443 y SSH).
+- **Cortafuegos:** configuración de `ufw`/`iptables` en el servidor host con política restrictiva por defecto (solo puertos 80, 443 y SSH, más puerto 53 TCP/UDP restringido únicamente a la red local del centro para el DNS interno).
 - **HTTPS/SSL y acceso seguro:** certificados TLS en Apache y autenticación SSH mediante clave pública/privada deshabilitando acceso directo de `root`.
 - **Técnicas criptográficas:** hashing seguro de contraseñas en PHP (`bcrypt`/`Argon2`), cifrado de comunicaciones y gestión de credenciales en `.env` fuera de Git.
 - **Análisis básico de amenazas:**
