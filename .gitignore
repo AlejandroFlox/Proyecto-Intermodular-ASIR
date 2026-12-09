@@ -1,0 +1,18 @@
+# macOS / Windows
+.DS_Store
+Thumbs.db
+._*
+
+# Secretos y entorno local
+.env
+*.key
+*.pem
+
+# Python / MkDocs build local
+.venv/
+__pycache__/
+site/
+
+# Editores
+.vscode/
+.idea/
